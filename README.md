@@ -9,9 +9,13 @@ Content-Security-Policy).
 
 Screens: Wallet (`/`), Add card (`/cards/new`), Card details (`/cards/:id`),
 Edit card (`/cards/:id/edit`) and a Not found page for any other address.
-The app currently provides the application shell, routing, Not found page,
-dialog and notification building blocks and the storage module; the full
-wallet list, card form and details screens are still being built.
+The Wallet screen lists your cards newest first as card-shaped tiles (payment
+cards show last four digits, network, expiry and an "Expires soon" or "Expired"
+label), with live search by nickname or issuer and an All / Payment / Loyalty
+filter. It has an empty state, a no-results state, and a recovery screen with a
+confirmed "Reset wallet" action when the saved data can't be read (nothing is
+ever erased automatically). It refreshes when the wallet changes in another tab.
+The card form, Add, Details and Edit screens are still being built.
 
 ## Stack
 React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.

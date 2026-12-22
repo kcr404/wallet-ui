@@ -66,6 +66,17 @@ on more than one or two elements per screen.
   danger colour with an icon, linked by `aria-describedby`, `role="alert"`.
 - **Card tiles**: links shaped like physical cards (aspect ~1.6, radius 14px),
   filled with the card's preset colour, nickname in display face, digits in mono.
+  Card colour presets are theme tokens `--color-card-{forest,navy,claret,slate,brass,linen}`
+  (white text on the first four, ink on brass and linen; classes in `COLOUR_PRESETS`).
+  Layout: issuer + type pill on top, nickname, optional expiry chip (white pill, clock icon
+  + warning text for "Expires soon", alert icon + danger text for "Expired"), then
+  `•••• last4` bottom-left and network / MM/YY bottom-right. A soft white disc in the top
+  corner gives the face some sheen. Hover lifts 2px. Loyalty tiles end with
+  "Open to see the number". Natural height on phones, aspect 1.586 from 640px.
+- **Filters**: segmented control (radio group in a fieldset) on a sunken track; the
+  checked segment is a surface pill with the card shadow.
+- **Empty state**: dashed brass border (the stitch), display-face title, an info note on
+  a sunken panel, one primary action. No-results uses a plain bordered surface panel.
 - **Dialogs**: centred surface panel, max-width 28rem / 100% − 32px, dimmed ink
   backdrop at 45%, focus trapped; title in display face.
 - **Toasts**: bottom-centre ink pill with paper text, polite live region,

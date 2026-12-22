@@ -57,7 +57,8 @@ export default tseslint.config(
   },
   {
     // The adapter is the single storage module; it may use localStorage.
-    files: [STORAGE_ADAPTER, STORAGE_ADAPTER.replace(/\.ts$/, '.test.ts')],
+    // Tests named *.storage.test.ts(x) may inspect what it actually stored.
+    files: [STORAGE_ADAPTER, STORAGE_ADAPTER.replace(/\.ts$/, '.test.ts'), 'src/**/*.storage.test.{ts,tsx}'],
     rules: {
       'no-restricted-globals': 'off',
       'no-restricted-properties': ['error', ...htmlInjectionProperties],
