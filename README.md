@@ -19,7 +19,12 @@ Add card and Edit card share one form that shows only the fields for the chosen
 type (payment: credit/debit, network, last 4 digits, expiry, name on card;
 loyalty: loyalty number; both: nickname, bank or store, colour, note). Each field
 is checked when you leave it and all are checked again on save, with a live card
-preview beside the form. Card details is still being built.
+preview beside the form. Saving a new card returns to the Wallet with a
+"Card saved" message; if a card of the same type with the same issuer and last
+four digits (or loyalty number) already exists, you are warned first and can
+still save it. If the browser's storage is full or blocked, you stay on the form
+with your input kept and a "Couldn't save this card" message. Card details is
+still being built.
 
 ## Stack
 React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.
