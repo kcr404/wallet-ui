@@ -28,7 +28,13 @@ with every saved value filled in; the card type can't be changed. Saving or
 cancelling returns to Card details. If you have unsaved changes on Add or Edit,
 leaving by Cancel, a link or the browser's back button asks you to confirm
 first, and closing or reloading the tab triggers the browser's own leave prompt.
-Card details is still being built.
+Card details shows every saved field as plain text (empty optional fields are
+left out), with Edit and Delete buttons. On a loyalty card it shows the full
+loyalty number with a "Copy number" button that announces "Copied", or an error
+if the browser blocks the clipboard. Delete asks for confirmation in a dialog
+that names the card; confirming removes it permanently, returns to the Wallet
+and shows "Card deleted". If storage blocks the change, the card stays and an
+error is shown. Opening the address of an unknown or deleted card shows Not found.
 
 ## Stack
 React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.
