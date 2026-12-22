@@ -13,8 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "size": "size-limit",
+    "check:build": "node scripts/check-build.mjs",
     "lhci": "npx --yes -p @lhci/cli@0.14 -p puppeteer@23 lhci autorun --config=lighthouse/lighthouserc.cjs",
-    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run size"
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:build && npm run size"
   },
   "size-limit": [
     {

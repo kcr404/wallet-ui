@@ -64,7 +64,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.{js,ts}', 'lighthouse/**/*.{js,cjs}'],
+    files: ['*.config.{js,ts}', 'lighthouse/**/*.{js,cjs}', 'scripts/**/*.{js,mjs}'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off', 'no-console': 'off' },
   },
