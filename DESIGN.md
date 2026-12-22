@@ -73,6 +73,14 @@ on more than one or two elements per screen.
   `•••• last4` bottom-left and network / MM/YY bottom-right. A soft white disc in the top
   corner gives the face some sheen. Hover lifts 2px. Loyalty tiles end with
   "Open to see the number". Natural height on phones, aspect 1.586 from 640px.
+- **Card form**: single column (max ~36rem) with the live preview tile in a 20rem
+  right column from 1024px (sticky), above the form on smaller screens under a small
+  uppercase "Preview" caption. Groups (identity · type-specific · colour + note) are
+  separated by a hairline `border-line` rule. Short hints sit between label and input in
+  muted 0.8125rem; the PIN warning uses `--color-warning` with an info icon. Choices with
+  few options are chip radios (surface, line border; checked = accent border on
+  accent-soft); colour presets are small card-shaped swatches with their name below.
+  Digits inputs use the mono face. Save (primary) then Cancel (secondary) at the end.
 - **Filters**: segmented control (radio group in a fieldset) on a sunken track; the
   checked segment is a surface pill with the card shadow.
 - **Empty state**: dashed brass border (the stitch), display-face title, an info note on

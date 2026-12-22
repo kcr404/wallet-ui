@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeftIcon } from '../components/Icons';
+import { AlertIcon, ArrowLeftIcon } from '../components/Icons';
 
 /** Back link + focal page heading shared by the screens. */
 export function PageHeading({
@@ -39,6 +39,16 @@ export function LoadingState() {
   return (
     <p role="status" className="text-muted">
       Loading…
+    </p>
+  );
+}
+
+/** Shown on the form when the repository could not store the card (nothing was saved). */
+export function SaveFailedNotice() {
+  return (
+    <p role="alert" className="flex items-start gap-2 rounded-ctl border border-danger/40 bg-surface px-4 py-3 text-[0.9375rem] text-danger">
+      <AlertIcon className="mt-0.5 shrink-0" />
+      Couldn&rsquo;t save this card. Your details are still here; try again.
     </p>
   );
 }

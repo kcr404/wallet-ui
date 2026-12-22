@@ -15,7 +15,11 @@ label), with live search by nickname or issuer and an All / Payment / Loyalty
 filter. It has an empty state, a no-results state, and a recovery screen with a
 confirmed "Reset wallet" action when the saved data can't be read (nothing is
 ever erased automatically). It refreshes when the wallet changes in another tab.
-The card form, Add, Details and Edit screens are still being built.
+Add card and Edit card share one form that shows only the fields for the chosen
+type (payment: credit/debit, network, last 4 digits, expiry, name on card;
+loyalty: loyalty number; both: nickname, bank or store, colour, note). Each field
+is checked when you leave it and all are checked again on save, with a live card
+preview beside the form. Card details is still being built.
 
 ## Stack
 React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.
