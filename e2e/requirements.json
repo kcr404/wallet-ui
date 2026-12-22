@@ -1,0 +1,17 @@
+{
+  "$comment": "Release-gate requirements. must = release blocker, should = deferrable. Tests carry @must/@should and the @REQ-nnn tag in their title.",
+  "requirements": {
+    "REQ-001": { "priority": "must", "title": "Browser-only version 1" },
+    "REQ-002": { "priority": "should", "title": "Backend, API, login and sync excluded" },
+    "REQ-003": { "priority": "should", "title": "No payments or wallet-provider integration" },
+    "REQ-004": { "priority": "should", "title": "No card scanning or barcode display" },
+    "REQ-013": { "priority": "must", "title": "Release gate: Must requirements" },
+    "REQ-048": { "priority": "must", "title": "No card data leakage" },
+    "REQ-053": { "priority": "must", "title": "Responsive layout" },
+    "REQ-054": { "priority": "must", "title": "WCAG 2.2 AA accessibility" },
+    "REQ-055": { "priority": "must", "title": "Wallet load time (Lighthouse CI, npm run lhci)" },
+    "REQ-056": { "priority": "must", "title": "Search responsiveness" },
+    "REQ-057": { "priority": "must", "title": "Supported browsers" },
+    "REQ-058": { "priority": "must", "title": "Plain-text rendering of user input" }
+  }
+}

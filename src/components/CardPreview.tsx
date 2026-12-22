@@ -42,7 +42,7 @@ export function CardPreview({ draft, today = new Date() }: { draft: CardDraft; t
           className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-white/10"
         />
         <span className="relative flex items-start justify-between gap-3 text-[0.8125rem] font-medium">
-          <span className={`min-w-0 truncate ${issuer ? 'opacity-90' : 'opacity-60'}`} data-testid="preview-issuer">
+          <span className={`min-w-0 truncate ${issuer ? 'opacity-90' : 'opacity-80'}`} data-testid="preview-issuer">
             {issuer || 'Bank or store'}
           </span>
           <span className="shrink-0 rounded-full border border-current/30 px-2 py-0.5 text-[0.75rem] uppercase tracking-wider">
@@ -51,7 +51,7 @@ export function CardPreview({ draft, today = new Date() }: { draft: CardDraft; t
         </span>
 
         <span
-          className={`relative mt-3 block break-words font-display text-[1.375rem] font-semibold leading-tight ${nickname ? '' : 'opacity-60'}`}
+          className={`relative mt-3 block break-words font-display text-[1.375rem] font-semibold leading-tight ${nickname ? '' : 'opacity-80'}`}
           data-testid="preview-nickname"
         >
           {draft.nickname || 'Card nickname'}
@@ -73,15 +73,15 @@ export function CardPreview({ draft, today = new Date() }: { draft: CardDraft; t
             <span className="min-w-0 truncate font-mono text-[1.0625rem] tracking-wider tabular-nums">
               <span className="sr-only">Last four digits </span>
               <span aria-hidden="true">•••• </span>
-              {digits || <span className="opacity-60">0000</span>}
+              {digits || <span className="opacity-80">0000</span>}
             </span>
             <span className="flex shrink-0 flex-col items-end text-right leading-tight">
               <span className="text-[0.8125rem] font-semibold">
-                {draft.network ? NETWORK_LABELS[draft.network] : <span className="opacity-60">Network</span>}
+                {draft.network ? NETWORK_LABELS[draft.network] : <span className="opacity-80">Network</span>}
               </span>
               <span className="font-mono text-[0.8125rem] tabular-nums opacity-90">
                 <span className="sr-only">Expiry </span>
-                {expiry ? draft.expiry.trim() : <span className="opacity-70">MM/YY</span>}
+                {expiry ? draft.expiry.trim() : <span className="opacity-80">MM/YY</span>}
               </span>
             </span>
           </span>

@@ -69,4 +69,11 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off', 'no-console': 'off' },
   },
+  {
+    // Black-box browser tests: they seed and inspect real browser storage and
+    // read (never write) markup to report failures.
+    files: ['e2e/**/*.ts'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+    rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
+  },
 );

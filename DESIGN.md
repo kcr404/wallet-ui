@@ -73,6 +73,8 @@ on more than one or two elements per screen.
   `•••• last4` bottom-left and network / MM/YY bottom-right. A soft white disc in the top
   corner gives the face some sheen. Hover lifts 2px. Loyalty tiles end with
   "Open to see the number". Natural height on phones, aspect 1.586 from 640px.
+  Secondary and placeholder text on a card face never goes below 80% opacity
+  (`opacity-80`); lower values fail 4.5:1 contrast on the forest preset.
 - **Card form**: single column (max ~36rem) with the live preview tile in a 20rem
   right column from 1024px (sticky), above the form on smaller screens under a small
   uppercase "Preview" caption. Groups (identity · type-specific · colour + note) are

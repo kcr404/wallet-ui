@@ -15,7 +15,10 @@
     "size": "size-limit",
     "check:build": "node scripts/check-build.mjs",
     "lhci": "npx --yes -p @lhci/cli@0.14 -p puppeteer@23 lhci autorun --config=lighthouse/lighthouserc.cjs",
-    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:build && npm run size"
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:build && npm run size",
+    "e2e": "playwright test",
+    "e2e:must": "playwright test --grep @must",
+    "release:gate": "node scripts/release-gate.mjs"
   },
   "size-limit": [
     {
@@ -31,7 +34,9 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
     "@size-limit/file": "^11.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",

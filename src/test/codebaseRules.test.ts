@@ -24,7 +24,7 @@ const files = sourceFiles(SRC).map((path) => ({
     .replace(/^\s*\/\/.*$/gm, ''),
 }));
 
-describe('codebase rules', () => {
+describe('codebase rules @must @REQ-058 @REQ-048', () => {
   it('finds the source files', () => {
     expect(files.length).toBeGreaterThan(5);
   });
