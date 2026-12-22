@@ -27,6 +27,8 @@ no network calls, all data in one localStorage key (`card-wallet`, `{ version: 1
 - `src/domain/cardRules.ts` — **partial card-rules stub** used by the UI: `COLOUR_PRESETS` (6 keys: forest, navy, claret, slate, brass, linen; `colourPreset()` falls back to the first), `expiryLabel(card, today)` (local date; Expired from the 1st of the month after expiry, Expires soon from last day of expiry month − 30 days), `formatExpiry` (MM/YY), `searchKey` / `normaliseQuery` / `matchesSearch` (nickname or issuer only), `NETWORK_LABELS`, `TYPE_LABELS`, plus the field validators: `CardDraft`, `emptyDraft`, `draftFromCard`, `fieldsForType` (form order), `FIELD_MESSAGES`, `validateField`, `validateDraft` (strips other-type fields, trims, empty optionals → null, MM/YY → expiryMonth/expiryYear 20YY), `parseExpiry`. The card-rules work should extend this file and keep these names (the repository does not re-validate yet).
 - `src/repository/` — the single storage module. `types.ts` = `CardRepository` interface with status-coded results mirroring the REST contract (200/201/204/400/404/409/507). `localStorageRepository.ts` is the **only** file allowed to touch browser storage. `memoryRepository.ts` = in-memory adapter for tests. `walletCore.ts` = shared operations (stub schema guard; no validation yet). `RepositoryContext` injects the repository; screens use `useRepository()`.
 - `src/test/` — `renderApp(path, { cards })` renders the whole app on a memory router + memory repository; `axeViolations()`; sample cards; `codebaseRules.test.ts` (static bans).
+- `e2e/` — Playwright acceptance suite against the production build (`vite preview`, port `E2E_PORT`, default 4317): `accessibility` (axe on every screen/dialog, labels, error announcement, keyboard-only add/edit/delete, dialog Tab wrap + focus return), `browser-only` (offline, no requests/console leaks, UUID routes, blocked storage, separate contexts, no camera/barcode), `responsive` (column counts at 320/639/640/1023/1024, no 320 px overflow), `search-performance` (100 cards, 4x CPU throttle), `load`, `plain-text` (XSS nickname). `helpers.ts` has seeding/form helpers. `requirements.json` = REQ id → must/should.
+- `scripts/release-gate.mjs` (+ pure `release-gate-lib.mjs`, unit-tested by Vitest) — runs Vitest, then `playwright --grep @must` (blocking) and `@should` (warning only); fails if any must REQ in `e2e/requirements.json` has no `@REQ-nnn` tag in a test.
 - `lighthouse/` — LHCI config (mobile, simulated 4G, TTI ≤ 2 s, a11y = 1) and seed script (`/#seeded` = 100 cards).
 - `scripts/check-build.mjs` — asserts CSP meta with `connect-src 'none'`, no console/debugger in output, one JS bundle.
 - `public/_redirects` (Netlify) and `vercel.json` — SPA rewrites to `index.html`.
@@ -41,8 +43,13 @@ npm run typecheck
 npm run build          # tsc + vite build → dist/
 npm run ci             # lint, typecheck, test, build, check:build, size-limit (what CI should run)
 npm run lhci           # Lighthouse CI (needs Chrome; set CHROME_PATH)
+npm run e2e            # Playwright suite (build first); E2E_BROWSERS=chromium to limit
+npm run e2e:must       # only @must tests
+npm run release:gate   # unit + @must (blocking) + @should (non-blocking) + coverage of must REQs
 ```
-In the agent sandbox: Chrome is at `/ms-playwright/chromium_headless_shell-*/chrome-linux*/chrome-headless-shell`
+In the agent sandbox only Chromium is installed: `CHROME_PATH=/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell E2E_BROWSERS=chromium npm run e2e`
+(Playwright's own browser download path does not exist there; Firefox/WebKit run in CI).
+In the agent sandbox: Chrome is at `/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`
 (set `CHROME_PATH`). LHCI's own server teardown crashes there (no `ps`) and leaves `vite preview` running, so
 prefer starting `npx vite preview --port <p>` yourself (save its PID) and run with `LHCI_EXTERNAL_SERVER=1 LHCI_PORT=<p>`.
 
@@ -56,4 +63,5 @@ prefer starting `npx vite preview --port <p>` yourself (save its PID) and run wi
 - Set `document.title` per screen.
 - Tests that must inspect real browser storage go in `*.storage.test.ts(x)` files (ESLint allows storage there only); all other tests use the memory repository via `renderApp`.
 - Layout widths: tiles use natural height on phones and `sm:aspect-[1.586]` from 640 px. Never combine `aspect-*` with `min-h-*` without `w-full` (it forces width and overflows at 320 px).
+- Acceptance tests: every Playwright test title carries `@must` or `@should` and the `@REQ-nnn` it verifies; add new requirements to `e2e/requirements.json`. e2e files are `*.spec.ts` (Vitest only picks up `src/**/*.test.*` and `scripts/**/*.test.mjs`).
 - Visual design: follow `DESIGN.md` (tokens in `src/index.css`); extend it rather than starting a new style.
