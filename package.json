@@ -1,0 +1,63 @@
+{
+  "name": "card-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-only wallet for reference records of payment and loyalty cards.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "size": "size-limit",
+    "check:build": "node scripts/check-build.mjs",
+    "lhci": "npx --yes -p @lhci/cli@0.14 -p puppeteer@23 lhci autorun --config=lighthouse/lighthouserc.cjs",
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:build && npm run size",
+    "e2e": "playwright test",
+    "e2e:must": "playwright test --grep @must",
+    "release:gate": "node scripts/release-gate.mjs"
+  },
+  "size-limit": [
+    {
+      "name": "app JS (gzip)",
+      "path": "dist/assets/*.js",
+      "limit": "100 KB",
+      "gzip": true
+    }
+  ],
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "@size-limit/file": "^11.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "jsdom": "^25.0.1",
+    "size-limit": "^11.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
