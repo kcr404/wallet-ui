@@ -1,4 +1,4 @@
-import { useRef, useState, type FocusEvent, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { CardInput, CardType } from '../domain/card';
 import {
@@ -85,8 +85,23 @@ export function CardForm({
   const [errors, setErrors] = useState<DraftErrors>({});
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const draftRef = useRef(draft);
   draftRef.current = draft;
+
+  // Save is disabled while saving (and while a screen's dialog, e.g. the
+  // duplicate warning, is open), which can drop focus to <body>. When saving
+  // ends without leaving the screen, give focus back to Save.
+  const wasSaving = useRef(false);
+  useEffect(() => {
+    if (wasSaving.current && !saving) {
+      const active = document.activeElement;
+      if (active === null || active === document.body || active === submitRef.current) {
+        submitRef.current?.focus();
+      }
+    }
+    wasSaving.current = saving;
+  }, [saving]);
 
   const visible = fieldsForType(draft.type);
   const errorFor = (field: DraftField) => (visible.includes(field) ? errors[field] : undefined);
@@ -356,7 +371,7 @@ export function CardForm({
         {status}
 
         <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
-          <button type="submit" className="btn-primary min-w-32" disabled={saving}>
+          <button ref={submitRef} type="submit" className="btn-primary min-w-32" disabled={saving}>
             {saving ? 'Saving…' : submitLabel}
           </button>
           <Link to={cancelTo} className="btn-secondary">
