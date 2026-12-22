@@ -1,0 +1,50 @@
+# Card Wallet — guide for coding sessions
+
+Browser-only SPA for reference records of payment and loyalty cards. No backend,
+no network calls, all data in one localStorage key (`card-wallet`, `{ version: 1, cards }`).
+
+## Stack
+- React 18 + TypeScript (strict) + Vite 6, React Router 6 data router (`createBrowserRouter`).
+- Tailwind CSS v4 (`@tailwindcss/vite`), theme tokens in `src/index.css` `@theme`.
+- **No Chakra UI / component library**: the 100 KB gzipped JS budget and 2 s TTI
+  gate leave no room for it. Build components with native elements + Tailwind tokens.
+- Tests: Vitest + jsdom + Testing Library + axe-core (`src/test/setup.ts`).
+- Node 20+.
+
+## Layout
+- `src/main.tsx` — wires the localStorage repository and browser router.
+- `src/app/` — `App` (providers), `routes.tsx` (all routes + `*` Not found), `Layout`, `ErrorScreen` (generic error boundary, logs nothing).
+- `src/routes/paths.ts` — route builders. **Always build card URLs with `paths.card(id)` / `paths.editCard(id)`** (UUID only, never names/digits). `CARD_ROUTE_RE` validates them.
+- `src/screens/` — one file per screen (Wallet, AddCard, CardDetails, EditCard, NotFound) plus `PageHeading` helpers and `useCard` (loads a card by id; 404 → Not found). Wallet/Add/Details/Edit are skeletons; later work fills them in.
+- `src/components/` — shared primitives: `Dialog` (own focus trap, Escape/backdrop close, focus returns to opener, `alert` prop for alertdialog), `Toast` (`ToastProvider` / `useToast`, polite live region, 5 s), `Icons` (inline SVG, `currentColor`).
+- `src/domain/card.ts` — Card types (discriminated union on `type`). **Stub**: card-rules (validators, schema guard, expiry, duplicate/search matching) should own and extend these.
+- `src/repository/` — the single storage module. `types.ts` = `CardRepository` interface with status-coded results mirroring the REST contract (200/201/204/400/404/409/507). `localStorageRepository.ts` is the **only** file allowed to touch browser storage. `memoryRepository.ts` = in-memory adapter for tests. `walletCore.ts` = shared operations (stub schema guard; no validation yet). `RepositoryContext` injects the repository; screens use `useRepository()`.
+- `src/test/` — `renderApp(path, { cards })` renders the whole app on a memory router + memory repository; `axeViolations()`; sample cards; `codebaseRules.test.ts` (static bans).
+- `lighthouse/` — LHCI config (mobile, simulated 4G, TTI ≤ 2 s, a11y = 1) and seed script (`/#seeded` = 100 cards).
+- `scripts/check-build.mjs` — asserts CSP meta with `connect-src 'none'`, no console/debugger in output, one JS bundle.
+- `public/_redirects` (Netlify) and `vercel.json` — SPA rewrites to `index.html`.
+
+## Commands
+```bash
+npm ci                 # install
+npm run dev            # dev server (http://localhost:5173)
+npm test               # vitest
+npm run lint           # eslint, zero warnings
+npm run typecheck
+npm run build          # tsc + vite build → dist/
+npm run ci             # lint, typecheck, test, build, check:build, size-limit (what CI should run)
+npm run lhci           # Lighthouse CI (needs Chrome; set CHROME_PATH)
+```
+In the agent sandbox: Chrome is at `/ms-playwright/chromium_headless_shell-*/chrome-linux*/chrome-headless-shell`
+(set `CHROME_PATH`). LHCI's own server teardown crashes there (no `ps`) and leaves `vite preview` running, so
+prefer starting `npx vite preview --port <p>` yourself (save its PID) and run with `LHCI_EXTERNAL_SERVER=1 LHCI_PORT=<p>`.
+
+## Conventions (enforced by lint and tests)
+- Screens/components never reference `localStorage`/`sessionStorage`/`indexedDB`/`document.cookie`; go through `useRepository()`.
+- No `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `insertAdjacentHTML`; user text is plain React text children.
+- No `console.*` (no-console error; production build also drops console/debugger). Error UI shows a generic message and logs nothing.
+- One bundle: no `React.lazy`/dynamic imports for routes. JS budget 100 KB gzip (`size-limit`). No web fonts, no third-party resources.
+- Show success (toasts, navigation) only after the repository returns a success status.
+- Accessibility: native buttons/links; every input has a `<label>`; errors in `role="alert"` elements linked via `aria-describedby` with `aria-invalid`; dialogs via `Dialog`; announcements via `useToast`. Each screen test should include an axe check (`axeViolations()` must be `[]`).
+- Set `document.title` per screen.
+- Visual design: follow `DESIGN.md` (tokens in `src/index.css`); extend it rather than starting a new style.

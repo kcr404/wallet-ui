@@ -1,0 +1,58 @@
+# Card Wallet
+
+A browser-only wallet for keeping reference records of your payment and loyalty
+cards: a nickname, the issuer, the last four digits, expiry or a loyalty number.
+It never asks for full card numbers, CVVs or PINs. There is no account, no server
+and no sync: everything is stored in this browser's local storage and no card data
+leaves the device (the production build forbids all outbound connections with a
+Content-Security-Policy).
+
+Screens: Wallet (`/`), Add card (`/cards/new`), Card details (`/cards/:id`),
+Edit card (`/cards/:id/edit`) and a Not found page for any other address.
+The app currently provides the application shell, routing, Not found page,
+dialog and notification building blocks and the storage module; the full
+wallet list, card form and details screens are still being built.
+
+## Stack
+React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.
+Tests use Vitest, Testing Library and axe-core.
+
+## Requirements
+- Node.js 20 or later and npm.
+- No services, databases or environment variables.
+- For the Lighthouse check only: a Chrome or Chromium install (set `CHROME_PATH` if it is not found automatically).
+
+## Install
+```bash
+npm ci
+```
+
+## Run locally
+```bash
+npm run dev
+```
+Then open http://localhost:5173.
+
+To serve the production build instead:
+```bash
+npm run build
+npm run preview
+```
+Then open http://localhost:4173.
+
+## Test and check
+```bash
+npm test             # unit and component tests
+npm run lint         # ESLint (bans direct storage access, HTML injection and console calls)
+npm run typecheck    # TypeScript strict type check
+npm run ci           # lint, type check, tests, build, build checks and bundle size budget
+npm run lhci         # Lighthouse: time to interactive ≤ 2 s on simulated 4G, empty and 100-card wallet
+```
+
+## Build
+```bash
+npm run build
+```
+Output goes to `dist/`. Deploy it to any static host that rewrites unknown paths
+to `index.html` (rules are included for Netlify in `public/_redirects` and for
+Vercel in `vercel.json`), so that links such as `/cards/<id>` work when opened directly.
