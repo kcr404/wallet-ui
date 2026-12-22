@@ -4,10 +4,11 @@ import { CardForm, type CardFormOutcome } from '../components/CardForm';
 import { Dialog } from '../components/Dialog';
 import { useToast } from '../components/Toast';
 import type { Card, CardInput } from '../domain/card';
-import { TYPE_LABELS } from '../domain/cardRules';
+import { TYPE_LABELS, emptyDraft } from '../domain/cardRules';
 import { useRepository } from '../repository/RepositoryContext';
 import { paths } from '../routes/paths';
 import { PageHeading, SaveFailedNotice } from './PageHeading';
+import { useDraftDirty, useUnsavedChangesGuard } from './useUnsavedChangesGuard';
 
 /**
  * Add card: the shared card form. On Save it first asks the repository for a
@@ -23,6 +24,9 @@ export function AddCardPage() {
   const [duplicate, setDuplicate] = useState<Card | null>(null);
   const decide = useRef<((proceed: boolean) => void) | null>(null);
   const backRef = useRef<HTMLButtonElement>(null);
+  const [initial] = useState(() => emptyDraft());
+  const [dirty, onDraftChange] = useDraftDirty(initial);
+  const guard = useUnsavedChangesGuard(dirty);
 
   useEffect(() => {
     document.title = 'Add a card · Card Wallet';
@@ -50,6 +54,7 @@ export function AddCardPage() {
 
     const result = await repository.createCard(input);
     if (result.status === 201) {
+      guard.allowLeave();
       navigate(paths.wallet());
       showToast('Card saved');
       return { ok: true };
@@ -63,10 +68,13 @@ export function AddCardPage() {
     <>
       <PageHeading title="Add a card" backTo={paths.wallet()} backLabel="Your cards" />
       <CardForm
+        initial={initial}
         cancelTo={paths.wallet()}
         onSubmit={save}
+        onDraftChange={onDraftChange}
         status={failed ? <SaveFailedNotice /> : null}
       />
+      {guard.dialog}
       <Dialog
         open={duplicate !== null}
         onClose={() => decide.current?.(false)}

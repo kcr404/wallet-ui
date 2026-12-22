@@ -9,6 +9,7 @@ import { paths } from '../routes/paths';
 import { NotFoundPage } from './NotFoundPage';
 import { LoadingState, PageHeading, SaveFailedNotice, UnreadableState } from './PageHeading';
 import { useCard } from './useCard';
+import { useDraftDirty, useUnsavedChangesGuard } from './useUnsavedChangesGuard';
 
 /** Edit card: the shared form pre-filled from the stored card, type locked. */
 export function EditCardPage() {
@@ -31,11 +32,15 @@ function EditCardForm({ card }: { card: Card }) {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [failed, setFailed] = useState(false);
+  const [initial] = useState(() => draftFromCard(card));
+  const [dirty, onDraftChange] = useDraftDirty(initial);
+  const guard = useUnsavedChangesGuard(dirty);
 
   async function save(input: CardInput): Promise<CardFormOutcome> {
     setFailed(false);
     const result = await repository.updateCard(card.id, input);
     if (result.status === 200) {
+      guard.allowLeave();
       navigate(paths.card(card.id));
       showToast('Changes saved');
       return { ok: true };
@@ -52,13 +57,15 @@ function EditCardForm({ card }: { card: Card }) {
         {TYPE_LABELS[card.type]} card · the type can&rsquo;t be changed
       </p>
       <CardForm
-        initial={draftFromCard(card)}
+        initial={initial}
         lockedType={card.type}
         submitLabel="Save changes"
         cancelTo={paths.card(card.id)}
         onSubmit={save}
+        onDraftChange={onDraftChange}
         status={failed ? <SaveFailedNotice /> : null}
       />
+      {guard.dialog}
     </>
   );
 }

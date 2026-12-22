@@ -268,3 +268,49 @@ describe('save failure', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Card saved');
   });
 });
+
+describe('unsaved-changes guard on Add', () => {
+  const leaveDialog = () => screen.queryByRole('alertdialog', { name: 'Discard your changes?' });
+
+  it('Cancel after typing asks; declining keeps every value, confirming returns to the Wallet unsaved', async () => {
+    const { user, router, repository } = await openAdd();
+    await user.type(field('Nickname'), 'Gym pass');
+    await user.click(screen.getByRole('link', { name: 'Cancel' }));
+    expect(await screen.findByRole('alertdialog', { name: 'Discard your changes?' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/cards/new');
+
+    await user.click(screen.getByRole('button', { name: 'Keep editing' }));
+    expect(leaveDialog()).not.toBeInTheDocument();
+    expect(field('Nickname').value).toBe('Gym pass');
+
+    await user.click(screen.getByRole('link', { name: 'Cancel' }));
+    await user.click(await screen.findByRole('button', { name: 'Discard changes' }));
+    expect(await screen.findByText('No cards yet')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+    expect(await stored(repository)).toEqual([]);
+  });
+
+  it('switching the type counts as a change', async () => {
+    const { user } = await openAdd();
+    await user.click(screen.getByRole('radio', { name: 'Loyalty' }));
+    await user.click(screen.getByRole('link', { name: 'Your cards' }));
+    expect(await screen.findByRole('alertdialog', { name: 'Discard your changes?' })).toBeInTheDocument();
+  });
+
+  it('prompts on tab close only with unsaved changes, and not after Save anyway', async () => {
+    const { user } = await openAdd({ cards: [paymentCard] });
+    const unload = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(unload()).toBe(false);
+    await fillPayment(user, { last4: paymentCard.last4 });
+    expect(unload()).toBe(true);
+    await user.click(saveButton());
+    await user.click(await screen.findByRole('button', { name: 'Save anyway' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Your cards' })).toBeInTheDocument();
+    expect(leaveDialog()).not.toBeInTheDocument();
+    expect(unload()).toBe(false);
+  });
+});

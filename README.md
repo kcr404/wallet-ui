@@ -23,8 +23,12 @@ preview beside the form. Saving a new card returns to the Wallet with a
 "Card saved" message; if a card of the same type with the same issuer and last
 four digits (or loyalty number) already exists, you are warned first and can
 still save it. If the browser's storage is full or blocked, you stay on the form
-with your input kept and a "Couldn't save this card" message. Card details is
-still being built.
+with your input kept and a "Couldn't save this card" message. Edit card opens
+with every saved value filled in; the card type can't be changed. Saving or
+cancelling returns to Card details. If you have unsaved changes on Add or Edit,
+leaving by Cancel, a link or the browser's back button asks you to confirm
+first, and closing or reloading the tab triggers the browser's own leave prompt.
+Card details is still being built.
 
 ## Stack
 React 18, TypeScript (strict), Vite 6, React Router 6, Tailwind CSS 4.
